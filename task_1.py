@@ -1,5 +1,3 @@
-import datetime
-
 class OnlineSalesRegisterCollector:
 
     def __init__(self):
@@ -16,4 +14,74 @@ class OnlineSalesRegisterCollector:
     def number_items(self):
         return self.__number_items
     
-    
+    def add_item_to_cheque(self, name):
+        try:
+            if len(name) == 0 or len(name) > 40:
+                raise ValueError('Нельзя добавить товар, если в его названии нет символов или их больше 40')
+            if name not in self.__item_price:
+                raise NameError('Позиция отсутствует в товарном справочнике')
+            self.__name_items.append(name)
+            self.__number_items += 1
+        except Exception as e:
+            print(e)
+            return(e)
+
+    def delete_item_from_check(self, name):
+        try:
+            if name not in self.__name_items:
+                raise NameError('Позиция отсутствует в чеке')
+            self.__name_items.remove(name)
+            self.__number_items -= 1
+        except Exception as e:
+            print(e)
+            return(e)
+
+    def check_amount(self):
+        total = []
+        for item in self.__name_items:
+            total.append(self.__item_price[item])
+        amount = sum(total)
+        if len(total) > 10:
+            amount *= 0.9  
+        return amount
+
+    def twenty_percent_tax_calculation(self):
+        twenty_percent_tax = []
+        total = []
+        for item in self.__name_items:
+            if self.__tax_rate[item] == 20:
+               twenty_percent_tax.append(item)
+               total.append(self.__item_price[item])
+        amount = sum(total)
+        if len(total) > 10:
+            amount *= 0.9  
+        tax = amount * 0.2
+        return tax 
+
+    def ten_percent_tax_calculation(self):
+        ten_percent_tax = []
+        total = []
+        for item in self.__name_items:
+            if self.__tax_rate[item] == 10:
+               ten_percent_tax.append(item)
+               total.append(self.__item_price[item])
+        amount = sum(total)
+        if len(total) > 10:
+            amount *= 0.9  
+        tax = amount * 0.1
+        return tax 
+
+    def total_tax(self):
+        return self.twenty_percent_tax_calculation() + self.ten_percent_tax_calculation()
+
+    @staticmethod
+    def get_telephone_number(telephone_number):
+        try:
+            if type(telephone_number) != int:
+                raise ValueError('Необходимо ввести цифры')
+            if len(str(telephone_number)) > 10:
+                raise ValueError('Необходимо ввести 10 цифр после "+7"')
+            return f'+7{str(telephone_number)}'
+        except Exception as e:
+            print(e)
+            return (e)
